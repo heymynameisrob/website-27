@@ -1,0 +1,13 @@
+import { defineConfig } from "oxfmt";
+
+export default defineConfig({
+  semi: true,
+  singleQuote: false,
+  tabWidth: 2,
+  trailingComma: "es5",
+  printWidth: 100,
+  bracketSpacing: true,
+  arrowParens: "avoid",
+  endOfLine: "lf",
+  ignorePatterns: ["node_modules", ".astro/**", ".agents/**", ".claude/**"],
+});
