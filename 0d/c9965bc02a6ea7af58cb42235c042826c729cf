@@ -1,0 +1,561 @@
+.agents/skills/react-best-practices/SKILL.md
+  s_b10db92e002861::t_42ea47c0f8ce45 1-149
+.agents/skills/react-best-practices/rules/_sections.md
+  s_b10db92e002861::t_aa479173e7fbd5 1-46
+.agents/skills/react-best-practices/rules/_template.md
+  s_b10db92e002861::t_d4bd64b76d06b7 1-28
+.agents/skills/react-best-practices/rules/advanced-effect-event-deps.md
+  s_b10db92e002861::t_ec95422f48b7d1 1-56
+.agents/skills/react-best-practices/rules/advanced-event-handler-refs.md
+  s_b10db92e002861::t_75ac55f2c7c259 1-55
+.agents/skills/react-best-practices/rules/advanced-init-once.md
+  s_b10db92e002861::t_533327c5a8d04d 1-42
+.agents/skills/react-best-practices/rules/advanced-use-latest.md
+  s_b10db92e002861::t_1162f351ae87db 1-39
+.agents/skills/react-best-practices/rules/async-api-routes.md
+  s_b10db92e002861::t_2300946e165177 1-38
+.agents/skills/react-best-practices/rules/async-cheap-condition-before-await.md
+  s_b10db92e002861::t_a36d0052d08d44 1-37
+.agents/skills/react-best-practices/rules/async-defer-await.md
+  s_b10db92e002861::t_d10b9a7e185c93 1-82
+.agents/skills/react-best-practices/rules/async-dependencies.md
+  s_b10db92e002861::t_cb95d1fc9b6958 1-51
+.agents/skills/react-best-practices/rules/async-parallel.md
+  s_b10db92e002861::t_769e7966b1ec52 1-28
+.agents/skills/react-best-practices/rules/async-suspense-boundaries.md
+  s_b10db92e002861::t_b438ae96a66fc3 1-99
+.agents/skills/react-best-practices/rules/bundle-analyzable-paths.md
+  s_b10db92e002861::t_8cc27a954ad40c 1-63
+.agents/skills/react-best-practices/rules/bundle-barrel-imports.md
+  s_b10db92e002861::t_99e9f64dfa3fde 1-60
+.agents/skills/react-best-practices/rules/bundle-conditional.md
+  s_b10db92e002861::t_4d376bfc027df8 1-31
+.agents/skills/react-best-practices/rules/bundle-defer-third-party.md
+  s_b10db92e002861::t_8cc1279218d6f4 1-49
+.agents/skills/react-best-practices/rules/bundle-dynamic-imports.md
+  s_b10db92e002861::t_3476d4dbb0a2a1 1-35
+.agents/skills/react-best-practices/rules/bundle-preload.md
+  s_b10db92e002861::t_59617c90fb9462 1-50
+.agents/skills/react-best-practices/rules/client-event-listeners.md
+  s_b10db92e002861::t_804e4d4987e641 1-74
+.agents/skills/react-best-practices/rules/client-localstorage-schema.md
+  s_b10db92e002861::t_48521d60066c69 1-71
+.agents/skills/react-best-practices/rules/client-passive-event-listeners.md
+  s_b10db92e002861::t_f7e1472dff9876 1-48
+.agents/skills/react-best-practices/rules/client-swr-dedup.md
+  s_b10db92e002861::t_ab6e6dd1ef55b4 1-56
+.agents/skills/react-best-practices/rules/js-batch-dom-css.md
+  s_b10db92e002861::t_2e8045d7ad0fc6 1-107
+.agents/skills/react-best-practices/rules/js-cache-function-results.md
+  s_b10db92e002861::t_b45b2d7158529a 1-80
+.agents/skills/react-best-practices/rules/js-cache-property-access.md
+  s_b10db92e002861::t_af4c1f94c05ae2 1-28
+.agents/skills/react-best-practices/rules/js-cache-storage.md
+  s_b10db92e002861::t_ae99218f0a1de6 1-70
+.agents/skills/react-best-practices/rules/js-combine-iterations.md
+  s_b10db92e002861::t_c837b197470fe9 1-32
+.agents/skills/react-best-practices/rules/js-early-exit.md
+  s_b10db92e002861::t_ead6e385a4c25a 1-50
+.agents/skills/react-best-practices/rules/js-flatmap-filter.md
+  s_b10db92e002861::t_4e7a77ed868f43 1-60
+.agents/skills/react-best-practices/rules/js-hoist-regexp.md
+  s_b10db92e002861::t_9e62de181b964c 1-45
+.agents/skills/react-best-practices/rules/js-index-maps.md
+  s_b10db92e002861::t_e73723710e3bc7 1-37
+.agents/skills/react-best-practices/rules/js-length-check-first.md
+  s_b10db92e002861::t_267db402a60da1 1-49
+.agents/skills/react-best-practices/rules/js-min-max-loop.md
+  s_b10db92e002861::t_948569b179510d 1-82
+.agents/skills/react-best-practices/rules/js-request-idle-callback.md
+  s_b10db92e002861::t_da4dab4a7fcb8d 1-105
+.agents/skills/react-best-practices/rules/js-set-map-lookups.md
+  s_b10db92e002861::t_26d4ebd1ce18d2 1-24
+.agents/skills/react-best-practices/rules/js-tosorted-immutable.md
+  s_b10db92e002861::t_d6b7c5a9aa8a53 1-57
+.agents/skills/react-best-practices/rules/rendering-activity.md
+  s_b10db92e002861::t_34d6a9d8f82176 1-26
+.agents/skills/react-best-practices/rules/rendering-animate-svg-wrapper.md
+  s_b10db92e002861::t_1a1652943e7828 1-47
+.agents/skills/react-best-practices/rules/rendering-conditional-render.md
+  s_b10db92e002861::t_dcc4f8c9f6d220 1-40
+.agents/skills/react-best-practices/rules/rendering-content-visibility.md
+  s_b10db92e002861::t_1bab55f3f2259c 1-38
+.agents/skills/react-best-practices/rules/rendering-hoist-jsx.md
+  s_b10db92e002861::t_884c55ea26c0b1 1-46
+.agents/skills/react-best-practices/rules/rendering-hydration-no-flicker.md
+  s_b10db92e002861::t_9538f0819b9bff 1-82
+.agents/skills/react-best-practices/rules/rendering-hydration-suppress-warning.md
+  s_b10db92e002861::t_8ff36cd2d7bd6f 1-30
+.agents/skills/react-best-practices/rules/rendering-resource-hints.md
+  s_b10db92e002861::t_415fbcba97aab2 1-85
+.agents/skills/react-best-practices/rules/rendering-script-defer-async.md
+  s_b10db92e002861::t_8df619a5ffa6b9 1-68
+.agents/skills/react-best-practices/rules/rendering-svg-precision.md
+  s_b10db92e002861::t_a35e79aec0b0ed 1-28
+.agents/skills/react-best-practices/rules/rendering-usetransition-loading.md
+  s_b10db92e002861::t_e6c148298dd6d4 1-75
+.agents/skills/react-best-practices/rules/rerender-defer-reads.md
+  s_b10db92e002861::t_a033a5cd18843d 1-39
+.agents/skills/react-best-practices/rules/rerender-dependencies.md
+  s_b10db92e002861::t_d1a866b63abc44 1-45
+.agents/skills/react-best-practices/rules/rerender-derived-state-no-effect.md
+  s_b10db92e002861::t_74a622e97201f1 1-40
+.agents/skills/react-best-practices/rules/rerender-derived-state.md
+  s_b10db92e002861::t_db3d41a7299e7f 1-29
+.agents/skills/react-best-practices/rules/rerender-functional-setstate.md
+  s_b10db92e002861::t_e88708d370df28 1-74
+.agents/skills/react-best-practices/rules/rerender-lazy-state-init.md
+  s_b10db92e002861::t_01ce2a637074b0 1-58
+.agents/skills/react-best-practices/rules/rerender-memo-with-default-value.md
+  s_b10db92e002861::t_2e7f50b1b5673a 1-38
+.agents/skills/react-best-practices/rules/rerender-memo.md
+  s_b10db92e002861::t_78dcbb702e1c1f 1-44
+.agents/skills/react-best-practices/rules/rerender-move-effect-to-event.md
+  s_b10db92e002861::t_62753eefe08b53 1-45
+.agents/skills/react-best-practices/rules/rerender-no-inline-components.md
+  s_b10db92e002861::t_ab2496bd73fbcc 1-82
+.agents/skills/react-best-practices/rules/rerender-simple-expression-in-memo.md
+  s_b10db92e002861::t_04611fad54b2bf 1-35
+.agents/skills/react-best-practices/rules/rerender-split-combined-hooks.md
+  s_b10db92e002861::t_e97223d4e05f11 1-64
+.agents/skills/react-best-practices/rules/rerender-transitions.md
+  s_b10db92e002861::t_339848a080a1f0 1-40
+.agents/skills/react-best-practices/rules/rerender-use-deferred-value.md
+  s_b10db92e002861::t_f4c405902e89da 1-59
+.agents/skills/react-best-practices/rules/rerender-use-ref-transient-values.md
+  s_b10db92e002861::t_bd6fc7dff19f31 1-73
+.agents/skills/react-best-practices/rules/server-after-nonblocking.md
+  s_b10db92e002861::t_6f31af8ec14505 1-73
+.agents/skills/react-best-practices/rules/server-auth-actions.md
+  s_b10db92e002861::t_e32d1928b63a9e 1-96
+.agents/skills/react-best-practices/rules/server-cache-lru.md
+  s_b10db92e002861::t_612e81b7b47df9 1-41
+.agents/skills/react-best-practices/rules/server-cache-react.md
+  s_b10db92e002861::t_8ccc6de1910ee8 1-76
+.agents/skills/react-best-practices/rules/server-dedup-props.md
+  s_b10db92e002861::t_f410150d427d2f 1-65
+.agents/skills/react-best-practices/rules/server-hoist-static-io.md
+  s_b10db92e002861::t_e65d38222f02a3 1-149
+.agents/skills/react-best-practices/rules/server-no-shared-module-state.md
+  s_b10db92e002861::t_4b65280f208f06 1-50
+.agents/skills/react-best-practices/rules/server-parallel-fetching.md
+  s_b10db92e002861::t_4914763091c0dc 1-83
+.agents/skills/react-best-practices/rules/server-parallel-nested-fetching.md
+  s_b10db92e002861::t_1ac820589f5b03 1-34
+.agents/skills/react-best-practices/rules/server-serialization.md
+  s_b10db92e002861::t_6d167d8bc74624 1-38
+.agents/skills/react-composition-patterns/SKILL.md
+  s_b10db92e002861::t_e590530c6ec435 1-89
+.agents/skills/react-composition-patterns/rules/_sections.md
+  s_b10db92e002861::t_3b7559002f6cca 1-29
+.agents/skills/react-composition-patterns/rules/_template.md
+  s_b10db92e002861::t_8329030d5bbdd4 1-24
+.agents/skills/react-composition-patterns/rules/architecture-avoid-boolean-props.md
+  s_b10db92e002861::t_e1efcb1e2dd796 1-100
+.agents/skills/react-composition-patterns/rules/architecture-compound-components.md
+  s_b10db92e002861::t_6e7fc98d0bb708 1-112
+.agents/skills/react-composition-patterns/rules/patterns-children-over-render-props.md
+  s_b10db92e002861::t_5dbb71381e0c0f 1-87
+.agents/skills/react-composition-patterns/rules/patterns-explicit-variants.md
+  s_b10db92e002861::t_07c45b8468b76c 1-100
+.agents/skills/react-composition-patterns/rules/react19-no-forwardref.md
+  s_b10db92e002861::t_02a48d848b9100 1-42
+.agents/skills/react-composition-patterns/rules/state-context-interface.md
+  s_b10db92e002861::t_22d29a0dc00d84 1-191
+.agents/skills/react-composition-patterns/rules/state-decouple-implementation.md
+  s_b10db92e002861::t_37021a19f989f9 1-113
+.agents/skills/react-composition-patterns/rules/state-lift-state.md
+  s_b10db92e002861::t_6e79e9a9bd0ffd 1-125
+.agents/skills/ui-review/SKILL.md
+  s_b10db92e002861::t_5fc2b03092bd76 1-36
+.agents/skills/ui-review/references/accessibility.md
+  s_b10db92e002861::t_7c27132f37f5c6 1-35
+.agents/skills/ui-review/references/color.md
+  s_b10db92e002861::t_e586ec1f57e71a 1-16
+.agents/skills/ui-review/references/layout.md
+  s_b10db92e002861::t_c59c1426ff5b7a 1-35
+.agents/skills/ui-review/references/motion.md
+  s_b10db92e002861::t_2ecb3635b7d2a1 1-26
+.agents/skills/ui-review/references/type.md
+  s_b10db92e002861::t_988a99d044db7d 1-32
+.agents/skills/ui-review/references/visual.md
+  s_b10db92e002861::t_4b576449738a8f 1-21
+.agents/skills/vue-best-practices/SKILL.md
+  s_b10db92e002861::t_02c968775a0de0 1-246
+.agents/skills/vue-best-practices/reference/animation-class-based-technique.md
+  s_b10db92e002861::t_a0e980a068821a 1-258
+.agents/skills/vue-best-practices/reference/animation-key-for-rerender.md
+  s_b10db92e002861::t_96abbbdc209761 1-160
+.agents/skills/vue-best-practices/reference/animation-state-driven-technique.md
+  s_b10db92e002861::t_8d783ede7bfcf4 1-295
+.agents/skills/vue-best-practices/reference/animation-transitiongroup-performance.md
+  s_b10db92e002861::t_b27181773aa4ef 1-241
+.agents/skills/vue-best-practices/reference/async-component-hydration-strategies.md
+  s_b10db92e002861::t_a176308cb5eafd 1-142
+.agents/skills/vue-best-practices/reference/async-component-loading-delay.md
+  s_b10db92e002861::t_9007e5943446d3 1-76
+.agents/skills/vue-best-practices/reference/async-component-suspense-control.md
+  s_b10db92e002861::t_b74a0edee2d459 1-74
+.agents/skills/vue-best-practices/reference/async-component-vue-router.md
+  s_b10db92e002861::t_a029be5f5f0875 1-109
+.agents/skills/vue-best-practices/reference/attrs-hyphenated-property-access.md
+  s_b10db92e002861::t_47046b49e88d06 1-186
+.agents/skills/vue-best-practices/reference/attrs-not-reactive.md
+  s_b10db92e002861::t_b1c10f7b990a3d 1-162
+.agents/skills/vue-best-practices/reference/avoid-prop-drilling-use-provide-inject.md
+  s_b10db92e002861::t_cad37835914a51 1-249
+.agents/skills/vue-best-practices/reference/component-events-dont-bubble.md
+  s_b10db92e002861::t_d4bdc07b538b74 1-252
+.agents/skills/vue-best-practices/reference/component-naming-pascalcase.md
+  s_b10db92e002861::t_972728a35d26d2 1-114
+.agents/skills/vue-best-practices/reference/composable-avoid-hidden-side-effects.md
+  s_b10db92e002861::t_f89db15369f5db 1-208
+.agents/skills/vue-best-practices/reference/composable-composition-pattern.md
+  s_b10db92e002861::t_ccd8dfbf601444 1-236
+.agents/skills/vue-best-practices/reference/composable-naming-return-pattern.md
+  s_b10db92e002861::t_0d8ce48d2e7323 1-139
+.agents/skills/vue-best-practices/reference/composable-options-object-pattern.md
+  s_b10db92e002861::t_c437e039c6ef27 1-209
+.agents/skills/vue-best-practices/reference/composable-readonly-state.md
+  s_b10db92e002861::t_5824cfc462dddc 1-221
+.agents/skills/vue-best-practices/reference/composable-vs-utility-functions.md
+  s_b10db92e002861::t_d66017976a7ead 1-193
+.agents/skills/vue-best-practices/reference/composition-api-bundle-size-minification.md
+  s_b10db92e002861::t_e6ab4b1e0cf4f6 1-158
+.agents/skills/vue-best-practices/reference/composition-api-code-organization.md
+  s_b10db92e002861::t_9650fbf5fb2dea 1-213
+.agents/skills/vue-best-practices/reference/composition-api-mixins-replacement.md
+  s_b10db92e002861::t_b9004926ac6d76 1-208
+.agents/skills/vue-best-practices/reference/composition-api-not-functional-programming.md
+  s_b10db92e002861::t_3966a700c13563 1-120
+.agents/skills/vue-best-practices/reference/composition-api-options-api-coexistence.md
+  s_b10db92e002861::t_d663448195fc03 1-185
+.agents/skills/vue-best-practices/reference/composition-api-vs-react-hooks-differences.md
+  s_b10db92e002861::t_38a552dcc908c5 1-156
+.agents/skills/vue-best-practices/reference/computed-array-mutation.md
+  s_b10db92e002861::t_88b6c1803cdb3e 1-148
+.agents/skills/vue-best-practices/reference/computed-conditional-dependencies.md
+  s_b10db92e002861::t_50b6e881fe14e5 1-147
+.agents/skills/vue-best-practices/reference/computed-no-parameters.md
+  s_b10db92e002861::t_4a1a010bb17bb0 1-159
+.agents/skills/vue-best-practices/reference/computed-no-side-effects.md
+  s_b10db92e002861::t_9030161b3ba64d 1-107
+.agents/skills/vue-best-practices/reference/computed-properties-for-class-logic.md
+  s_b10db92e002861::t_5139ffeda5e889 1-121
+.agents/skills/vue-best-practices/reference/computed-return-value-readonly.md
+  s_b10db92e002861::t_d83e7bd8f499f0 1-160
+.agents/skills/vue-best-practices/reference/computed-vs-methods-caching.md
+  s_b10db92e002861::t_98e2412da5f6a5 1-119
+.agents/skills/vue-best-practices/reference/definemodel-hidden-modifier-props.md
+  s_b10db92e002861::t_c9ca019eae4e76 1-134
+.agents/skills/vue-best-practices/reference/definemodel-value-next-tick.md
+  s_b10db92e002861::t_f25a967f8cb513 1-162
+.agents/skills/vue-best-practices/reference/directive-arguments-read-only.md
+  s_b10db92e002861::t_99990da4eec807 1-180
+.agents/skills/vue-best-practices/reference/directive-avoid-on-components.md
+  s_b10db92e002861::t_525606f731267b 1-149
+.agents/skills/vue-best-practices/reference/directive-cleanup-in-unmounted.md
+  s_b10db92e002861::t_3670a2b3cf37ce 1-219
+.agents/skills/vue-best-practices/reference/directive-function-shorthand.md
+  s_b10db92e002861::t_2a4c112435d898 1-189
+.agents/skills/vue-best-practices/reference/directive-naming-v-prefix.md
+  s_b10db92e002861::t_9c21c53edc4178 1-192
+.agents/skills/vue-best-practices/reference/directive-prefer-declarative-templating.md
+  s_b10db92e002861::t_6b637f9e008988 1-220
+.agents/skills/vue-best-practices/reference/directive-vs-component-decision.md
+  s_b10db92e002861::t_57cfba494dd2b1 1-230
+.agents/skills/vue-best-practices/reference/directive-vue2-migration-hooks.md
+  s_b10db92e002861::t_b0b2efbd3f4f2b 1-210
+.agents/skills/vue-best-practices/reference/dynamic-component-registration-vite.md
+  s_b10db92e002861::t_e4b90eb4ec1105 1-147
+.agents/skills/vue-best-practices/reference/dynamic-components-with-keepalive.md
+  s_b10db92e002861::t_d68e589e77312d 1-233
+.agents/skills/vue-best-practices/reference/emit-kebab-case-in-templates.md
+  s_b10db92e002861::t_e8800bc7dfdb35 1-166
+.agents/skills/vue-best-practices/reference/emit-validation-for-complex-payloads.md
+  s_b10db92e002861::t_a7f0a186c21f0f 1-190
+.agents/skills/vue-best-practices/reference/event-once-modifier-for-single-use.md
+  s_b10db92e002861::t_d4fa808a61b0a4 1-213
+.agents/skills/vue-best-practices/reference/exact-modifier-for-precise-shortcuts.md
+  s_b10db92e002861::t_d18893d13b8f1e 1-155
+.agents/skills/vue-best-practices/reference/keepalive-component-name-requirement.md
+  s_b10db92e002861::t_8b7d91defb82e7 1-218
+.agents/skills/vue-best-practices/reference/keepalive-memory-management.md
+  s_b10db92e002861::t_04a6ca8b5ebf7a 1-186
+.agents/skills/vue-best-practices/reference/keepalive-no-cache-removal-vue3.md
+  s_b10db92e002861::t_792a544c32ca38 1-191
+.agents/skills/vue-best-practices/reference/keepalive-router-fresh-vs-cached.md
+  s_b10db92e002861::t_6fcd3237baa629 1-226
+.agents/skills/vue-best-practices/reference/keepalive-router-nested-double-mount.md
+  s_b10db92e002861::t_03601578d155de 1-222
+.agents/skills/vue-best-practices/reference/keepalive-transition-memory-leak.md
+  s_b10db92e002861::t_343a706bab8cf0 1-144
+.agents/skills/vue-best-practices/reference/lifecycle-hooks-synchronous-registration.md
+  s_b10db92e002861::t_fc01a345c87775 1-156
+.agents/skills/vue-best-practices/reference/mount-return-value.md
+  s_b10db92e002861::t_0e6a31137fe0df 1-88
+.agents/skills/vue-best-practices/reference/mouse-button-modifiers-intent.md
+  s_b10db92e002861::t_c5ef41dab6bc6b 1-134
+.agents/skills/vue-best-practices/reference/multiple-app-instances.md
+  s_b10db92e002861::t_08cd1828484efa 1-115
+.agents/skills/vue-best-practices/reference/no-passive-with-prevent.md
+  s_b10db92e002861::t_d602c0a13bbff5 1-141
+.agents/skills/vue-best-practices/reference/no-v-if-with-v-for.md
+  s_b10db92e002861::t_03fec57a557836 1-136
+.agents/skills/vue-best-practices/reference/perf-avoid-component-abstraction-in-lists.md
+  s_b10db92e002861::t_db2e714d203011 1-162
+.agents/skills/vue-best-practices/reference/perf-computed-object-stability.md
+  s_b10db92e002861::t_810f405282824d 1-157
+.agents/skills/vue-best-practices/reference/perf-props-stability-update-optimization.md
+  s_b10db92e002861::t_5477c7a1fe360c 1-140
+.agents/skills/vue-best-practices/reference/perf-ssr-ssg-for-page-load.md
+  s_b10db92e002861::t_bb9cab81a0479f 1-170
+.agents/skills/vue-best-practices/reference/perf-v-once-v-memo-directives.md
+  s_b10db92e002861::t_fb9ed3746d3e3a 1-187
+.agents/skills/vue-best-practices/reference/perf-virtualize-large-lists.md
+  s_b10db92e002861::t_845e04ad67ae53 1-192
+.agents/skills/vue-best-practices/reference/plugin-prefer-provide-inject-over-global-properties.md
+  s_b10db92e002861::t_bab9700a04a051 1-120
+.agents/skills/vue-best-practices/reference/plugin-structure-install-method.md
+  s_b10db92e002861::t_129464c7b0ba6c 1-206
+.agents/skills/vue-best-practices/reference/plugin-symbol-injection-keys.md
+  s_b10db92e002861::t_2aa02a0a8c5447 1-165
+.agents/skills/vue-best-practices/reference/plugin-typescript-type-augmentation.md
+  s_b10db92e002861::t_95d3cfb85c0a4a 1-157
+.agents/skills/vue-best-practices/reference/prefer-local-component-registration.md
+  s_b10db92e002861::t_f874764233ef11 1-137
+.agents/skills/vue-best-practices/reference/prefer-props-emit-over-component-refs.md
+  s_b10db92e002861::t_c6c32ff5004c3d 1-216
+.agents/skills/vue-best-practices/reference/prefer-ref-over-reactive.md
+  s_b10db92e002861::t_0b6847a666a943 1-82
+.agents/skills/vue-best-practices/reference/prop-boolean-casting-order.md
+  s_b10db92e002861::t_007666a8e0480c 1-104
+.agents/skills/vue-best-practices/reference/prop-composable-reactivity-loss.md
+  s_b10db92e002861::t_737e8633b7b179 1-158
+.agents/skills/vue-best-practices/reference/prop-destructured-watch-getter.md
+  s_b10db92e002861::t_3d7347a4782c08 1-138
+.agents/skills/vue-best-practices/reference/prop-validation-before-instance.md
+  s_b10db92e002861::t_27f565c0dd0e59 1-166
+.agents/skills/vue-best-practices/reference/props-are-read-only.md
+  s_b10db92e002861::t_b5e0699e2f082a 1-214
+.agents/skills/vue-best-practices/reference/provide-inject-mutations-in-provider.md
+  s_b10db92e002861::t_7e7fd8333ad45b 1-190
+.agents/skills/vue-best-practices/reference/provide-inject-symbol-keys.md
+  s_b10db92e002861::t_cebec9da7fbd7d 1-232
+.agents/skills/vue-best-practices/reference/reactive-destructuring.md
+  s_b10db92e002861::t_b136b3dd0a9740 1-89
+.agents/skills/vue-best-practices/reference/reactivity-computed-over-watcheffect-mutations.md
+  s_b10db92e002861::t_968da065aed37f 1-128
+.agents/skills/vue-best-practices/reference/reactivity-external-state-integration.md
+  s_b10db92e002861::t_b3ebab1ee103e4 1-165
+.agents/skills/vue-best-practices/reference/reactivity-markraw-for-non-reactive.md
+  s_b10db92e002861::t_28601200340249 1-149
+.agents/skills/vue-best-practices/reference/reactivity-proxy-identity-hazard.md
+  s_b10db92e002861::t_9d6c59b5bfcaaf 1-96
+.agents/skills/vue-best-practices/reference/reactivity-same-tick-batching.md
+  s_b10db92e002861::t_3e6fb8a2774c6c 1-166
+.agents/skills/vue-best-practices/reference/ref-value-access.md
+  s_b10db92e002861::t_b8d8dc452ab94a 1-61
+.agents/skills/vue-best-practices/reference/refs-in-collections-need-value.md
+  s_b10db92e002861::t_5f7aefd6bd99b1 1-81
+.agents/skills/vue-best-practices/reference/render-function-avoid-internal-vnode-properties.md
+  s_b10db92e002861::t_ba153fd3b8294b 1-151
+.agents/skills/vue-best-practices/reference/render-function-custom-directives.md
+  s_b10db92e002861::t_c3b7ff07e93998 1-201
+.agents/skills/vue-best-practices/reference/render-function-event-modifiers.md
+  s_b10db92e002861::t_d5491f8f710dcf 1-190
+.agents/skills/vue-best-practices/reference/render-function-functional-components.md
+  s_b10db92e002861::t_c318402bb2c8fd 1-171
+.agents/skills/vue-best-practices/reference/render-function-v-for-keys-required.md
+  s_b10db92e002861::t_4b628145e07e0a 1-160
+.agents/skills/vue-best-practices/reference/render-function-v-model-implementation.md
+  s_b10db92e002861::t_cb8a68df848f65 1-221
+.agents/skills/vue-best-practices/reference/render-function-vnodes-must-be-unique.md
+  s_b10db92e002861::t_42aa75f8524e45 1-133
+.agents/skills/vue-best-practices/reference/rendering-excessive-rerenders-watch-vs-computed.md
+  s_b10db92e002861::t_8f1b0ea2e6c91f 1-163
+.agents/skills/vue-best-practices/reference/rendering-prefer-templates-over-render-functions.md
+  s_b10db92e002861::t_f510aa3c261899 1-125
+.agents/skills/vue-best-practices/reference/rendering-render-function-h-import-vue3.md
+  s_b10db92e002861::t_a9176d6bdfad3e 1-148
+.agents/skills/vue-best-practices/reference/rendering-render-function-return-from-setup.md
+  s_b10db92e002861::t_df87c267d721e7 1-148
+.agents/skills/vue-best-practices/reference/rendering-render-function-slots-as-functions.md
+  s_b10db92e002861::t_7889acb37a392b 1-168
+.agents/skills/vue-best-practices/reference/rendering-resolve-component-for-string-names.md
+  s_b10db92e002861::t_f188c6544c75c3 1-231
+.agents/skills/vue-best-practices/reference/rendering-understand-vdom-block-structure.md
+  s_b10db92e002861::t_83f053d37c179a 1-137
+.agents/skills/vue-best-practices/reference/self-referencing-component-name.md
+  s_b10db92e002861::t_f6df912c733abe 1-157
+.agents/skills/vue-best-practices/reference/sfc-recommended-for-build-projects.md
+  s_b10db92e002861::t_caf823a0a79a3a 1-109
+.agents/skills/vue-best-practices/reference/sfc-scoped-css-child-component-styling.md
+  s_b10db92e002861::t_394370dfa2552e 1-156
+.agents/skills/vue-best-practices/reference/sfc-scoped-css-dynamic-content.md
+  s_b10db92e002861::t_facc73f9411cf3 1-193
+.agents/skills/vue-best-practices/reference/sfc-scoped-css-performance.md
+  s_b10db92e002861::t_3328addb124346 1-208
+.agents/skills/vue-best-practices/reference/sfc-scoped-css-slot-content.md
+  s_b10db92e002861::t_2c49a6fcbc6aaf 1-242
+.agents/skills/vue-best-practices/reference/sfc-separation-of-concerns-colocate.md
+  s_b10db92e002861::t_cb522bd077b561 1-225
+.agents/skills/vue-best-practices/reference/shallow-ref-for-performance.md
+  s_b10db92e002861::t_6b66b1cddc5ad3 1-112
+.agents/skills/vue-best-practices/reference/slot-conditional-rendering-with-slots.md
+  s_b10db92e002861::t_3bdcae2ad04171 1-138
+.agents/skills/vue-best-practices/reference/slot-define-slots-for-typescript.md
+  s_b10db92e002861::t_eee1a57b082747 1-171
+.agents/skills/vue-best-practices/reference/slot-fallback-content-default-values.md
+  s_b10db92e002861::t_0e7f3314d1958f 1-135
+.agents/skills/vue-best-practices/reference/slot-implicit-default-content.md
+  s_b10db92e002861::t_8cf200a20db9ca 1-155
+.agents/skills/vue-best-practices/reference/slot-name-reserved-prop.md
+  s_b10db92e002861::t_6b429a718dd222 1-109
+.agents/skills/vue-best-practices/reference/slot-named-scoped-explicit-default.md
+  s_b10db92e002861::t_b087846670aa8d 1-95
+.agents/skills/vue-best-practices/reference/slot-render-scope-parent-only.md
+  s_b10db92e002861::t_0395bd6ea9ad1c 1-135
+.agents/skills/vue-best-practices/reference/slot-renderless-components-vs-composables.md
+  s_b10db92e002861::t_ffdd4da8e8f07b 1-153
+.agents/skills/vue-best-practices/reference/slot-v-slot-on-components-or-templates-only.md
+  s_b10db92e002861::t_eaaa74ba3f7507 1-122
+.agents/skills/vue-best-practices/reference/ssr-custom-directive-getssrprops.md
+  s_b10db92e002861::t_d4eda2fb7ed47a 1-212
+.agents/skills/vue-best-practices/reference/ssr-platform-specific-apis.md
+  s_b10db92e002861::t_1b2d089f2d81f1 1-256
+.agents/skills/vue-best-practices/reference/state-ssr-cross-request-pollution.md
+  s_b10db92e002861::t_29d54aa7901781 1-276
+.agents/skills/vue-best-practices/reference/style-binding-camelcase.md
+  s_b10db92e002861::t_4b3cfd3b228caf 1-131
+.agents/skills/vue-best-practices/reference/suspense-events-for-state-tracking.md
+  s_b10db92e002861::t_32a40cee43cbee 1-169
+.agents/skills/vue-best-practices/reference/suspense-experimental-api-stability.md
+  s_b10db92e002861::t_206489782efc5d 1-79
+.agents/skills/vue-best-practices/reference/suspense-fallback-not-immediate-on-revert.md
+  s_b10db92e002861::t_d6ae158ae25dcf 1-116
+.agents/skills/vue-best-practices/reference/suspense-nested-suspensible-prop.md
+  s_b10db92e002861::t_82a2c6c02f7555 1-144
+.agents/skills/vue-best-practices/reference/suspense-nesting-order-with-router.md
+  s_b10db92e002861::t_9d6cc9a8b7ddc9 1-129
+.agents/skills/vue-best-practices/reference/suspense-revert-only-on-root-change.md
+  s_b10db92e002861::t_a29ef594853ef9 1-139
+.agents/skills/vue-best-practices/reference/suspense-single-child-requirement.md
+  s_b10db92e002861::t_852ecc991bc2d0 1-91
+.agents/skills/vue-best-practices/reference/tailwind-dynamic-class-generation.md
+  s_b10db92e002861::t_2c4212258ce5e2 1-144
+.agents/skills/vue-best-practices/reference/teleport-css-positioning-issues.md
+  s_b10db92e002861::t_f68568dd6664b3 1-133
+.agents/skills/vue-best-practices/reference/teleport-disabled-for-responsive.md
+  s_b10db92e002861::t_6f6030b8e4d410 1-223
+.agents/skills/vue-best-practices/reference/teleport-logical-hierarchy-preserved.md
+  s_b10db92e002861::t_83cb96d51255c7 1-168
+.agents/skills/vue-best-practices/reference/teleport-multiple-to-same-target.md
+  s_b10db92e002861::t_feb28b3730f2dd 1-155
+.agents/skills/vue-best-practices/reference/teleport-scoped-styles-limitation.md
+  s_b10db92e002861::t_49bced10285045 1-191
+.agents/skills/vue-best-practices/reference/template-functions-no-side-effects.md
+  s_b10db92e002861::t_5f4579535396e3 1-187
+.agents/skills/vue-best-practices/reference/template-ref-unwrapping-top-level.md
+  s_b10db92e002861::t_8899cbeaee6e40 1-104
+.agents/skills/vue-best-practices/reference/transition-animate-transform-opacity.md
+  s_b10db92e002861::t_de534ea6aa9cce 1-186
+.agents/skills/vue-best-practices/reference/transition-group-flip-inline-elements.md
+  s_b10db92e002861::t_12f2f7ed1c025a 1-152
+.agents/skills/vue-best-practices/reference/transition-group-key-requirement.md
+  s_b10db92e002861::t_46143da26ef458 1-107
+.agents/skills/vue-best-practices/reference/transition-group-move-animation-position-absolute.md
+  s_b10db92e002861::t_cbf618c4c136d6 1-130
+.agents/skills/vue-best-practices/reference/transition-group-no-default-wrapper-vue3.md
+  s_b10db92e002861::t_160db8bb17e76a 1-152
+.agents/skills/vue-best-practices/reference/transition-group-no-mode-prop.md
+  s_b10db92e002861::t_4f238f0e1471f9 1-172
+.agents/skills/vue-best-practices/reference/transition-group-staggered-animations.md
+  s_b10db92e002861::t_efc8d90c6b6754 1-200
+.agents/skills/vue-best-practices/reference/transition-js-hooks-done-callback.md
+  s_b10db92e002861::t_6ff921d5b004c3 1-251
+.agents/skills/vue-best-practices/reference/transition-key-for-same-element.md
+  s_b10db92e002861::t_e6f6384c589bb0 1-191
+.agents/skills/vue-best-practices/reference/transition-mode-out-in.md
+  s_b10db92e002861::t_4cff6da427e4b7 1-212
+.agents/skills/vue-best-practices/reference/transition-nested-duration.md
+  s_b10db92e002861::t_c6e8200e0404f2 1-182
+.agents/skills/vue-best-practices/reference/transition-reusable-scoped-style.md
+  s_b10db92e002861::t_330f404590c477 1-245
+.agents/skills/vue-best-practices/reference/transition-router-view-appear.md
+  s_b10db92e002861::t_9153052f77b9c4 1-193
+.agents/skills/vue-best-practices/reference/transition-single-element-slot.md
+  s_b10db92e002861::t_67819f092a4647 1-118
+.agents/skills/vue-best-practices/reference/transition-type-when-mixed.md
+  s_b10db92e002861::t_25f048e2668eb4 1-172
+.agents/skills/vue-best-practices/reference/transition-unmount-hook-timing.md
+  s_b10db92e002861::t_d52c49f19c05e3 1-149
+.agents/skills/vue-best-practices/reference/ts-component-ref-typeof-instancetype.md
+  s_b10db92e002861::t_47540f80c94af3 1-260
+.agents/skills/vue-best-practices/reference/ts-custom-directive-type-augmentation.md
+  s_b10db92e002861::t_d58f5c0b8293c8 1-264
+.agents/skills/vue-best-practices/reference/ts-defineemits-type-based-syntax.md
+  s_b10db92e002861::t_fd4fe2c5de5c8f 1-191
+.agents/skills/vue-best-practices/reference/ts-defineprops-boolean-default-false.md
+  s_b10db92e002861::t_da6b6d95bb3286 1-225
+.agents/skills/vue-best-practices/reference/ts-defineprops-imported-types-limitations.md
+  s_b10db92e002861::t_d7df31d07a8bba 1-281
+.agents/skills/vue-best-practices/reference/ts-defineprops-type-based-declaration.md
+  s_b10db92e002861::t_a4a167badc00c6 1-171
+.agents/skills/vue-best-practices/reference/ts-event-handler-explicit-typing.md
+  s_b10db92e002861::t_9e2a3d8ea5d9e0 1-213
+.agents/skills/vue-best-practices/reference/ts-provide-inject-injection-key.md
+  s_b10db92e002861::t_7286d170280a1f 1-257
+.agents/skills/vue-best-practices/reference/ts-reactive-no-generic-argument.md
+  s_b10db92e002861::t_9048a474265eb0 1-196
+.agents/skills/vue-best-practices/reference/ts-shallowref-for-dynamic-components.md
+  s_b10db92e002861::t_cdb28837dc30d3 1-218
+.agents/skills/vue-best-practices/reference/ts-template-ref-null-handling.md
+  s_b10db92e002861::t_f7ced50cc01939 1-249
+.agents/skills/vue-best-practices/reference/ts-template-type-casting.md
+  s_b10db92e002861::t_104f6b50f12a95 1-214
+.agents/skills/vue-best-practices/reference/ts-withdefaults-mutable-factory-function.md
+  s_b10db92e002861::t_a9a8a58dc1c943 1-171
+.agents/skills/vue-best-practices/reference/updated-hook-performance.md
+  s_b10db92e002861::t_4d2dde00e08958 1-190
+.agents/skills/vue-best-practices/reference/v-for-use-computed-for-filtering.md
+  s_b10db92e002861::t_bd08527b3c6f46 1-99
+.agents/skills/vue-best-practices/reference/v-html-xss-security.md
+  s_b10db92e002861::t_a6b3d0bcfea954 1-111
+.agents/skills/vue-best-practices/reference/v-if-vs-v-show-performance.md
+  s_b10db92e002861::t_d4d6e7d1cc54b6 1-103
+.agents/skills/vue-best-practices/reference/v-model-vue3-breaking-changes.md
+  s_b10db92e002861::t_41a98e49a46c9b 1-189
+.agents/skills/vue-best-practices/reference/watch-deep-performance.md
+  s_b10db92e002861::t_4e60301b7c5417 1-162
+.agents/skills/vue-best-practices/reference/watch-deep-same-object-reference.md
+  s_b10db92e002861::t_5ea9898ff41850 1-165
+.agents/skills/vue-best-practices/reference/watch-flush-timing.md
+  s_b10db92e002861::t_27a14701823936 1-189
+.agents/skills/vue-best-practices/reference/watch-immediate-option.md
+  s_b10db92e002861::t_ca0127ce7a9121 1-168
+.agents/skills/vue-best-practices/reference/watch-reactive-property-getter.md
+  s_b10db92e002861::t_202d03ee4cf223 1-108
+.agents/skills/vue-best-practices/reference/watch-vs-watcheffect.md
+  s_b10db92e002861::t_ca1c42f0d8a17a 1-186
+.agents/skills/vue-best-practices/reference/watcheffect-async-dependency-tracking.md
+  s_b10db92e002861::t_e2d3e5682a1c37 1-173
+.agents/skills/vue-best-practices/reference/watcheffect-flush-post-for-refs.md
+  s_b10db92e002861::t_df0393b3116b6f 1-176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0dc9965bc02a6ea7af58cb42235c042826c729cf",
+  "prompts": {},
+  "sessions": {
+    "s_b10db92e002861": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a27a86-df57-77e5-b6e4-031bb0878302",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "heymynameisrob <robhough180@gmail.com>"
+    }
+  }
+}
