@@ -1,3 +1,5 @@
+@import "@ui-sdk/core/layer.css";
+
 @layer reset, theme, base, markdown, components, utilities;
 
 @font-face {
@@ -70,10 +72,10 @@
       color-mix(in oklch, var(--color-bg), black 16%)
     );
     --color-fg: light-dark(oklch(17.8% 0 0), oklch(100% 0 0));
-    --color-fg-1: alpha(var(--color-fg), 0.92);
-    --color-fg-2: alpha(var(--color-fg), 0.72);
-    --color-fg-3: alpha(var(--color-fg), 0.64);
-    --color-fg-4: alpha(var(--color-fg), 0.56);
+    --color-fg-1: light-dark(oklch(17.8% 0 0 / 0.92), oklch(100% 0 0 / 0.92));
+    --color-fg-2: light-dark(oklch(17.8% 0 0 / 0.72), oklch(100% 0 0 / 0.72));
+    --color-fg-3: light-dark(oklch(17.8% 0 0 / 0.64), oklch(100% 0 0 / 0.64));
+    --color-fg-4: light-dark(oklch(17.8% 0 0 / 0.48), oklch(100% 0 0 / 0.48));
     --color-accent: oklch(70.6% 0.238 42.4);
 
     --shadow: var(--spacing) var(--spacing) 0 0 alpha(oklch(0% 0 0), 0.16);
@@ -81,8 +83,8 @@
     --font-family: "InterVariable", sans-serif;
     --font-family-mono: "BerkeleyMono", monospace;
 
-    --font-weight-regular: 425;
-    --font-weight-medium: 500;
+    --font-weight-regular: 450;
+    --font-weight-medium: 525;
   }
 
   :root[data-theme="light"] {

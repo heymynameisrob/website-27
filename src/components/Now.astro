@@ -1,0 +1,182 @@
+---
+import book from "../icons/book.svg?raw";
+import AlbumArt from "./AlbumArt/AlbumArt.vue";
+import List from "./List.astro";
+import ListItem from "./ListItem.astro";
+import Section from "./Section.astro";
+---
+
+<div data-now>
+  <Section>
+    <h2 slot="title">Now</h2>
+    <List>
+      <ListItem>
+        <span slot="main" class="activity-main">
+          <span class="activity-label">Listening to:</span>
+          <span class="activity-title" data-field="track-title"></span>
+          <span class="muted" data-field="track-meta"></span>
+        </span>
+        <span slot="aside" class="activity-aside">
+          <AlbumArt client:load />
+        </span>
+      </ListItem>
+      <ListItem variant="link" href="#">
+        <span slot="main" class="activity-main">
+          <span class="activity-label">Working on:</span>
+          <span class="activity-title" data-field="pr-title"></span>
+          <span class="muted" data-field="pr-meta"></span>
+        </span>
+        <span slot="aside" class="activity-aside">
+          <span class="icon" data-field="pr-icon" aria-hidden="true"></span>
+        </span>
+      </ListItem>
+      <ListItem>
+        <span slot="main">
+          Reading: Solaris <span class="muted">by Lem Stalinkski</span>
+        </span>
+        <span slot="aside" class="activity-aside">
+          <span class="icon" aria-hidden="true" set:html={book}></span>
+        </span>
+      </ListItem>
+    </List>
+  </Section>
+</div>
+
+<script>
+  import { watchEffect } from "vue";
+  import gitBranch from "../icons/git-branch.svg?raw";
+  import gitMerge from "../icons/git-merge.svg?raw";
+  import gitPr from "../icons/git-pr.svg?raw";
+  import gitPrClosed from "../icons/git-pr-closed.svg?raw";
+  import { useActivity } from "../lib/useActivity";
+  import type { ActivityItem } from "../lib/activity.types";
+
+  const root = document.querySelector<HTMLElement>("[data-now]");
+
+  if (root) {
+    const rows = Array.from(root.querySelectorAll<HTMLLIElement>("ul > li"));
+    const trackRow = rows[0];
+    const pullRequestRow = rows[1];
+
+    setRowVisible(trackRow, false);
+    setRowVisible(pullRequestRow, false);
+
+    const { data } = useActivity();
+
+    watchEffect(() => {
+      const activity = data.value;
+
+      if (!activity) return;
+
+      if (activity.latestTrack) {
+        setRowVisible(trackRow, true);
+        setField(trackRow, "track-title", activity.latestTrack.track.name);
+        setField(trackRow, "track-meta", `by ${activity.latestTrack.track.artist}`);
+      } else {
+        setRowVisible(trackRow, false);
+      }
+
+      if (activity.latestPullRequest) {
+        const pullRequest = activity.latestPullRequest.pullRequest;
+        setRowVisible(pullRequestRow, true);
+        setLink(pullRequestRow, pullRequest.url);
+        setField(pullRequestRow, "pr-title", pullRequest.title);
+        setField(pullRequestRow, "pr-meta", `#${pullRequest.number}`);
+        setGitIcon(pullRequestRow, pullRequest.status);
+      } else {
+        setRowVisible(pullRequestRow, false);
+      }
+    });
+  }
+
+  function setRowVisible(row: HTMLLIElement | undefined, visible: boolean) {
+    if (!row) return;
+    row.hidden = !visible;
+  }
+
+  function setLink(row: HTMLLIElement | undefined, href: string) {
+    const link = row?.querySelector<HTMLAnchorElement>("a");
+    if (link) link.href = href;
+  }
+
+  function setField(row: HTMLLIElement | undefined, field: string, value: string) {
+    const element = row?.querySelector<HTMLElement>(`[data-field="${field}"]`);
+    if (element) element.textContent = value;
+  }
+
+  function setGitIcon(
+    row: HTMLLIElement | undefined,
+    status: Extract<ActivityItem, { type: "pullRequest" }>["pullRequest"]["status"]
+  ) {
+    const icon = row?.querySelector<HTMLElement>('[data-field="pr-icon"]');
+    if (!icon) return;
+
+    const icons = {
+      draft: gitBranch,
+      open: gitPr,
+      merged: gitMerge,
+      closed: gitPrClosed,
+    };
+
+    icon.dataset.status = status;
+    icon.innerHTML = icons[status];
+  }
+</script>
+
+<style>
+  .activity-main {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: 0.25em;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .activity-label,
+  .muted {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .activity-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .muted {
+    color: var(--color-fg-4);
+  }
+
+  .activity-aside {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    margin-inline-start:auto;
+  }
+
+  .icon {
+    display: inline-flex;
+    color: var(--color-fg-4);
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .icon[data-status="open"] {
+    color: light-dark(oklch(55% 0.16 145), oklch(73% 0.18 145));
+  }
+
+  .icon[data-status="merged"] {
+    color: light-dark(oklch(52% 0.2 295), oklch(72% 0.16 295));
+  }
+
+  .icon[data-status="closed"] {
+    color: light-dark(oklch(55% 0.2 25), oklch(68% 0.2 25));
+  }
+
+  .icon[hidden] {
+    display: none;
+  }
+</style>

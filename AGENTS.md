@@ -1,3 +1,7 @@
+## ui-sdk
+- Before using ui-sdk, read `node_modules/@ui-sdk/vue/docs/llms.txt`.
+- To build a new component, search `node_modules/@ui-sdk/vue/docs/core.md` by heading and read `rendering.md` next to it.
+
 ## General
 - **Must** follow terminology outlined in `.agents/GLOSSARY.md`
 - **Consider** writing components in Astro before Vue/React. Only write Vue/React components when instructed by the user.

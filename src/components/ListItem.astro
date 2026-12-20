@@ -1,0 +1,60 @@
+---
+type Props =
+  | { variant?: "default" }
+  | { variant: "button" }
+  | { variant: "link"; href: string };
+
+const props = Astro.props as Props;
+const variant = props.variant ?? "default";
+const href = props.variant === "link" ? props.href : undefined;
+const Content = variant === "link" ? "a" : "div";
+const isButton = variant === "button";
+---
+
+<li
+  role={isButton ? "button" : undefined}
+  tabindex={isButton ? 0 : undefined}
+>
+  <Content class="content" href={href}>
+    <slot name="main" />
+    <slot name="aside" />
+  </Content>
+</li>
+
+<style>
+  .content {
+    --gap: calc(var(--spacing) * 4);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--gap);
+    min-height: 3.5rem;
+    width: 100%;
+
+    *:last-child {
+      margin-inline-start: auto;
+    }
+  }
+
+  a.content {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  li {
+    border-top: 1px solid transparent;
+  }
+
+  li + li {
+    border-top-color: var(--color-fg);
+  }
+
+  li[role="button"] {
+    cursor: pointer;
+  }
+</style>

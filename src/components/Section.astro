@@ -1,0 +1,60 @@
+---
+---
+
+<section class="section">
+  {
+    Astro.slots.has("title") && (
+      <div class="title">
+        <slot name="title" />
+      </div>
+    )
+  }
+  <div class="content">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    display: grid;
+    grid-template-columns: calc(var(--spacing) * 26) minmax(0, 1fr);
+    column-gap: calc(var(--spacing) * 4);
+    align-items: start;
+    max-width: 44.5625rem;
+  }
+
+  .title {
+    padding-block: calc(var(--spacing) * 4);
+    color: var(--color-fg-4);
+    font-size: 1rem;
+    font-weight: var(--font-weight-regular);
+    letter-spacing: -0.005em;
+    line-height: 1.5;
+
+    > :global(*) {
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+    }
+  }
+
+  .content {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  @media (max-width: 48rem) {
+    .section {
+      grid-template-columns: 1fr;
+    }
+
+    .title {
+      padding-block: calc(var(--spacing) * 4) var(--spacing);
+    }
+
+    .content {
+      grid-column: 1;
+    }
+  }
+</style>

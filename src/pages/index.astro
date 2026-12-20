@@ -1,28 +1,121 @@
 ---
-import Counter from "../components/Counter/Counter.vue";
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import { format } from "date-fns";
+import arrowUpRight from "../icons/arrow-up-right-circle.svg?raw";
+import avatar from "../assets/me-and-haz.jpeg";
+import Now from "../components/Now.astro";
+import Section from "../components/Section.astro";
+import List from "../components/List.astro";
+import ListItem from "../components/ListItem.astro";
 import LayoutBase from "../layout/LayoutBase.astro";
+import { filterPosts } from "../lib/posts";
+
+const allPosts = await getCollection("posts");
+const posts = filterPosts(allPosts);
+
+const otherLinks = [
+  {
+    href: "https://github.com/heymynameisrob",
+    label: "Github",
+  },
+  {
+    href: "mailto:robhough180@gmail.com",
+    label: "Email",
+  },
+  {
+    href: "/rss.xml",
+    label: "RSS",
+  },
+];
 ---
 
-<LayoutBase title="website-27">
+<LayoutBase title="Rob Hough">
   <main>
-    <h1>website-27</h1>
-    <Counter client:load initialCount={0} />
+    <Section>
+      <span slot="title" class="avatar">
+        <Image src={avatar} alt="Rob Hough and Hazel" width={28} height={28} />
+      </span>
+      <p class="bio">
+        <span class="highlight">Rob Hough</span> is a design engineer who
+        <span class="highlight"> builds user interfaces.</span><br />
+        Currently, he <span class="highlight">works at n8n,</span> an open-source project shaping<br />
+        <span class="highlight">the future of AI automation.</span> He lives in the UK with his wife.
+      </p>
+    </Section>
+
+    <Now />
+
+    <Section>
+      <h2 slot="title">Writing</h2>
+      <List>
+        {
+          posts.map(post => (
+            <ListItem variant="link" href={`/posts/${post.id}`}>
+              <span slot="main">{post.data.title}</span>
+              <span slot="aside">{format(post.data.date, "MMM yy")}</span>
+            </ListItem>
+          ))
+        }
+      </List>
+    </Section>
+
+    <Section>
+      <h2 slot="title">Other</h2>
+      <List>
+        {
+          otherLinks.map(link => (
+            <ListItem variant="link" href={link.href}>
+              <span slot="main">{link.label}</span>
+              <span slot="aside" class="icon" aria-hidden="true" set:html={arrowUpRight}></span>
+            </ListItem>
+          ))
+        }
+      </List>
+    </Section>
   </main>
 </LayoutBase>
 
 <style>
   main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    min-height: 100dvh;
+    row-gap: calc(var(--spacing) * 14);
+    padding-block:calc(var(--spacing) * 14);
   }
 
-  h1 {
-    font-size: 1.875rem;
-    font-weight: 600;
-    letter-spacing: -0.025em;
+  .avatar {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin-block-start: calc(var(--spacing) * -3);
+    border-radius: 50%;
+    outline: 1px solid var(--color-accent);
+    outline-offset: 1px;
+
+    :global(img) {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  }
+
+  .bio {
+    color: var(--color-fg-4);
+    font-size: 1rem;
+    font-weight: var(--font-weight-regular);
+    letter-spacing: -0.005em;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .highlight {
+    color: var(--color-fg-1);
+  }
+
+  .icon {
+    display: inline-flex;
+    color: var(--color-fg-4);
+    font-size: 1rem;
+    line-height: 1;
   }
 </style>
