@@ -1,0 +1,108 @@
+---
+import type { MarkdownHeading } from "astro";
+import { format } from "date-fns";
+import BackButton from "../components/BackButton/BackButton.astro";
+import TableOfContents from "../components/TableOfContents/TableOfContents.vue";
+import LayoutBase from "./LayoutBase.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  backHref?: string;
+  headings?: MarkdownHeading[];
+}
+
+const { title, description, date, backHref = "/", headings = [] } = Astro.props;
+---
+
+<LayoutBase title={title} description={description}>
+  <main>
+    <article class="post">
+      <header class="header">
+        <div class="back-column">
+          <BackButton href={backHref} />
+        </div>
+        <div class="heading">
+          <h1>{title}</h1>
+          <time datetime={date.toISOString()}>{format(date, "MMM yy")}</time>
+        </div>
+      </header>
+      <div class="content markdown">
+        <slot />
+      </div>
+    </article>
+    <TableOfContents headings={headings} client:load />
+  </main>
+</LayoutBase>
+
+<style>
+  .post {
+    display: grid;
+    grid-template-columns: calc(var(--spacing) * 26) minmax(0, 1fr);
+    column-gap: calc(var(--spacing) * 4);
+    padding-block:calc(var(--spacing) * 14);
+    align-items: start;
+    max-width: 44.5625rem;
+  }
+
+  .header {
+    display: contents;
+  }
+
+  .back-column {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    padding-block-end:calc(var(--spacing) * 14);
+  }
+
+  .heading h1 {
+    color: var(--color-fg);
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+  }
+
+  .heading time {
+    color: var(--color-fg-4);
+    font-size: 1rem;
+    letter-spacing: -0.005em;
+    line-height: 1.5;
+  }
+
+  .content {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+
+  @media (max-width: 48rem) {
+    .post {
+      grid-template-columns: 1fr;
+    }
+
+    .back-column {
+      grid-column: 1;
+    }
+
+    .heading {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .content {
+      grid-column: 1;
+      grid-row: 3;
+    }
+  }
+</style>

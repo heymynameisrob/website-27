@@ -1,0 +1,22 @@
+---
+import back from "../../icons/back.svg?raw";
+import Button from "../Button/Button.astro";
+
+interface Props {
+  href?: string;
+}
+
+const { href = "/" } = Astro.props;
+---
+
+<Button href={href} title="Go back"  size="icon" aria-label="Go back">
+  <span class="icon" aria-hidden="true" set:html={back}></span>
+</Button>
+
+<style>
+  .icon {
+    display: inline-flex;
+    font-size: 1rem;
+    line-height: 1;
+  }
+</style>

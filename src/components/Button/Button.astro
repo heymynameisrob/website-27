@@ -1,0 +1,67 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Tooltip from "../Tooltip/Tooltip.vue";
+import styles from "./Button.module.css";
+
+type Variant = "default" | "accent" | "destructive" | "secondary" | "ghost" | "link";
+type Size = "default" | "sm" | "lg" | "icon";
+
+type Props = Omit<HTMLAttributes<"a"> & HTMLAttributes<"button">, "title"> & {
+  title?: string;
+  variant?: Variant;
+  size?: Size;
+};
+
+const {
+  href,
+  title,
+  variant = "secondary",
+  size = "default",
+  class: className,
+  ...props
+} = Astro.props;
+
+const variantClasses = {
+  default: styles.variantDefault,
+  accent: styles.variantAccent,
+  destructive: styles.variantDestructive,
+  secondary: styles.variantSecondary,
+  ghost: styles.variantGhost,
+  link: styles.variantLink,
+} satisfies Record<Variant, string>;
+
+const sizeClasses = {
+  default: styles.sizeDefault,
+  sm: styles.sizeSm,
+  lg: styles.sizeLg,
+  icon: styles.sizeIcon,
+} satisfies Record<Size, string>;
+
+const classes = [styles.button, variantClasses[variant], sizeClasses[size], className]
+  .filter(Boolean)
+  .join(" ");
+const tag = href ? "a" : "button";
+---
+
+{
+  title ? (
+    <Tooltip
+      client:load
+      content={title}
+      tag={tag}
+      class={classes}
+      href={href}
+      {...props}
+    >
+      <slot />
+    </Tooltip>
+  ) : href ? (
+    <a href={href} class={classes} {...props}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class={classes} {...props}>
+      <slot />
+    </button>
+  )
+}

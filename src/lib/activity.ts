@@ -12,9 +12,57 @@ const NOW_PLAYING_API_URL =
   "https://robhough180.app.n8n.cloud/webhook/now-playing/tracks";
 const GITHUB_API_URL = "https://api.github.com";
 const DEFAULT_GITHUB_USERNAME = "heymynameisrob";
+const CACHE_TTL_MS = 60_000;
+
+let cachedActivity: ActivityResponse | null = null;
+let cachedAt = 0;
+let inFlight: Promise<ActivityResponse> | null = null;
+
+/** Returns cached activity without waiting for the network, refreshing in the background. */
+export function getCachedActivity(): ActivityResponse | null {
+  if (!cachedActivity) {
+    void refreshActivity().catch(() => {});
+    return null;
+  }
+
+  if (Date.now() - cachedAt >= CACHE_TTL_MS) {
+    void refreshActivity().catch(() => {});
+  }
+
+  return cachedActivity;
+}
 
 /** Collects the latest track and pull request, sorted by recency. */
 export async function getActivity(): Promise<ActivityResponse> {
+  if (cachedActivity) {
+    if (Date.now() - cachedAt >= CACHE_TTL_MS) {
+      void refreshActivity().catch(() => {});
+    }
+    return cachedActivity;
+  }
+
+  return refreshActivity();
+}
+
+function refreshActivity(): Promise<ActivityResponse> {
+  if (inFlight) return inFlight;
+
+  let task: Promise<ActivityResponse>;
+  task = loadActivity()
+    .then((activity) => {
+      cachedActivity = activity;
+      cachedAt = Date.now();
+      return activity;
+    })
+    .finally(() => {
+      if (inFlight === task) inFlight = null;
+    });
+  inFlight = task;
+
+  return task;
+}
+
+async function loadActivity(): Promise<ActivityResponse> {
   const [latestTrack, latestPullRequest] = await Promise.all([
     getLatestTrack(),
     getLatestPullRequest(),

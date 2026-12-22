@@ -1,0 +1,126 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-style: solid;
+  border-width: 1px;
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  line-height: 1rem;
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--color-bg),
+    0 0 0 4px var(--color-fg);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.button:active {
+  scale: 0.98;
+}
+
+.variantDefault {
+  background: var(--color-fg);
+  color: var(--color-bg);
+  box-shadow:
+    oklch(100% 0 0 / 0.2) 0px 1px 1px inset,
+    oklch(0% 0 0 / 0.16) 0px 1px 3px -1px,
+    light-dark(transparent, oklch(0% 0 0 / 0.2)) 0px 0px 0px 1px,
+    var(--border-color) 0px 0px 0px 0.5px;
+}
+
+.variantDefault:hover {
+  opacity: 0.9;
+}
+
+.variantAccent {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: white;
+  box-shadow: 0 1px 2px oklch(0% 0 0 / 0.05);
+}
+
+.variantAccent:hover {
+  opacity: 0.9;
+}
+
+.variantDestructive {
+  background: oklch(57.7% 0.245 27.325);
+  color: white;
+  box-shadow: 0 1px 2px oklch(0% 0 0 / 0.05);
+}
+
+.variantDestructive:hover {
+  background: color-mix(in oklch, oklch(57.7% 0.245 27.325) 90%, transparent);
+}
+
+.variantSecondary {
+  background: light-dark(var(--color-bg), var(--color-bg-2));
+  color: var(--color-fg);
+  box-shadow:
+    oklch(100% 0 0 / 0.04) 0px 1px 8px inset,
+    oklch(0% 0 0 / 0.16) 0px 1px 3px -1px,
+    light-dark(transparent, oklch(0% 0 0 / 0.2)) 0px 0px 0px 1px,
+    var(--border-color) 0px 0px 0px 0.5px;
+}
+
+.variantSecondary:hover {
+  background: light-dark(var(--color-bg-1), var(--color-bg-3));
+}
+
+.variantGhost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.variantGhost:hover {
+  background: var(--color-bg-2);
+}
+
+.variantLink {
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+
+.variantLink:hover {
+  text-decoration: underline;
+}
+
+.sizeDefault {
+  block-size: 2.5rem;
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+}
+
+.sizeSm {
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+}
+
+@media (min-width: 80rem) {
+  .sizeSm {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+.sizeLg {
+  block-size: 3rem;
+  padding-inline: 2rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.sizeIcon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 1px !important;
+}

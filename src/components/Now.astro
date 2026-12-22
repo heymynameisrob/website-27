@@ -1,33 +1,70 @@
 ---
 import book from "../icons/book.svg?raw";
+import gitBranch from "../icons/git-branch.svg?raw";
+import gitMerge from "../icons/git-merge.svg?raw";
+import gitPr from "../icons/git-pr.svg?raw";
+import gitPrClosed from "../icons/git-pr-closed.svg?raw";
+import { getCachedActivity } from "../lib/activity";
 import AlbumArt from "./AlbumArt/AlbumArt.vue";
 import List from "./List.astro";
 import ListItem from "./ListItem.astro";
 import Section from "./Section.astro";
+
+const activity = getCachedActivity();
+const latestTrack = activity?.latestTrack ?? null;
+const latestPullRequest = activity?.latestPullRequest ?? null;
+const pullRequestIcons = {
+  draft: gitBranch,
+  open: gitPr,
+  merged: gitMerge,
+  closed: gitPrClosed,
+};
+const pullRequestIcon = latestPullRequest
+  ? pullRequestIcons[latestPullRequest.pullRequest.status]
+  : "";
+const serializedActivity = activity ? JSON.stringify(activity).replace(/</g, "\\u003c") : "";
 ---
 
 <div data-now>
   <Section>
-    <h2 slot="title">Now</h2>
+    <h2 slot="title" class="section-title">Now</h2>
     <List>
-      <ListItem>
+      <ListItem hidden={!latestTrack}>
         <span slot="main" class="activity-main">
           <span class="activity-label">Listening to:</span>
-          <span class="activity-title" data-field="track-title"></span>
-          <span class="muted" data-field="track-meta"></span>
+          <span class="activity-title" data-field="track-title">
+            {latestTrack?.track.name ?? ""}
+          </span>
+          <span class="muted" data-field="track-meta">
+            {latestTrack ? `by ${latestTrack.track.artist}` : ""}
+          </span>
         </span>
         <span slot="aside" class="activity-aside">
-          <AlbumArt client:load />
+          <AlbumArt client:load initialTrack={latestTrack?.track ?? null} />
         </span>
       </ListItem>
-      <ListItem variant="link" href="#">
+      <ListItem
+        variant="link"
+        href={latestPullRequest?.pullRequest.url ?? "#"}
+        hidden={!latestPullRequest}
+      >
         <span slot="main" class="activity-main">
           <span class="activity-label">Working on:</span>
-          <span class="activity-title" data-field="pr-title"></span>
-          <span class="muted" data-field="pr-meta"></span>
+          <span class="activity-title" data-field="pr-title">
+            {latestPullRequest?.pullRequest.title ?? ""}
+          </span>
+          <span class="muted" data-field="pr-meta">
+            {latestPullRequest ? `#${latestPullRequest.pullRequest.number}` : ""}
+          </span>
         </span>
         <span slot="aside" class="activity-aside">
-          <span class="icon" data-field="pr-icon" aria-hidden="true"></span>
+          <span
+            class="icon"
+            data-field="pr-icon"
+            data-status={latestPullRequest?.pullRequest.status}
+            aria-hidden="true"
+            set:html={pullRequestIcon}
+          ></span>
         </span>
       </ListItem>
       <ListItem>
@@ -42,24 +79,31 @@ import Section from "./Section.astro";
   </Section>
 </div>
 
+<script type="application/json" id="activity-initial" is:inline set:html={serializedActivity}></script>
+
 <script>
   import { watchEffect } from "vue";
   import gitBranch from "../icons/git-branch.svg?raw";
   import gitMerge from "../icons/git-merge.svg?raw";
   import gitPr from "../icons/git-pr.svg?raw";
   import gitPrClosed from "../icons/git-pr-closed.svg?raw";
-  import { useActivity } from "../lib/useActivity";
-  import type { ActivityItem } from "../lib/activity.types";
+  import { seedActivity, useActivity } from "../lib/useActivity";
+  import type { ActivityItem, ActivityResponse } from "../lib/activity.types";
 
   const root = document.querySelector<HTMLElement>("[data-now]");
 
   if (root) {
+    const initialActivityElement = document.getElementById("activity-initial");
+
+    if (initialActivityElement?.textContent) {
+      /** SAFETY: The server writes ActivityResponse JSON into this element. */
+      const initialActivity = JSON.parse(initialActivityElement.textContent) as ActivityResponse;
+      seedActivity(initialActivity);
+    }
+
     const rows = Array.from(root.querySelectorAll<HTMLLIElement>("ul > li"));
     const trackRow = rows[0];
     const pullRequestRow = rows[1];
-
-    setRowVisible(trackRow, false);
-    setRowVisible(pullRequestRow, false);
 
     const { data } = useActivity();
 
@@ -124,6 +168,13 @@ import Section from "./Section.astro";
 </script>
 
 <style>
+  .section-title {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+  }
+
   .activity-main {
     display: flex;
     flex: 1;

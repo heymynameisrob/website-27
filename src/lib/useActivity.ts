@@ -26,6 +26,13 @@ let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 let abortController: AbortController | null = null;
 let visibilityHandler: (() => void) | null = null;
 
+/** Seeds the shared cache before the first fetch. */
+export function seedActivity(initialData: ActivityResponse) {
+  if (data.value !== null) return;
+
+  data.value = initialData;
+}
+
 /** Fetches activity, shares a memory cache, and refreshes on visibility or a 30s timer. */
 export function useActivity() {
   if (getCurrentInstance()) {

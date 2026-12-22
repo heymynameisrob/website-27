@@ -11,6 +11,14 @@ import ListItem from "../components/ListItem.astro";
 import LayoutBase from "../layout/LayoutBase.astro";
 import { filterPosts } from "../lib/posts";
 
+export const prerender = false;
+
+Astro.response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+Astro.response.headers.set(
+  "Netlify-CDN-Cache-Control",
+  "public, durable, max-age=60, stale-while-revalidate=300"
+);
+
 const allPosts = await getCollection("posts");
 const posts = filterPosts(allPosts);
 
@@ -32,47 +40,61 @@ const otherLinks = [
 
 <LayoutBase title="Rob Hough">
   <main>
-    <Section>
-      <span slot="title" class="avatar">
-        <Image src={avatar} alt="Rob Hough and Hazel" width={28} height={28} />
-      </span>
-      <p class="bio">
-        <span class="highlight">Rob Hough</span> is a design engineer who
-        <span class="highlight"> builds user interfaces.</span><br />
-        Currently, he <span class="highlight">works at n8n,</span> an open-source project shaping<br />
-        <span class="highlight">the future of AI automation.</span> He lives in the UK with his wife.
-      </p>
-    </Section>
+    <div class="reveal" style="--reveal-order: 0">
+      <Section>
+        <span slot="title" class="avatar">
+          <Image
+            src={avatar}
+            alt="Me and my wife"
+            width={32}
+            height={32}
+            style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+          />
+        </span>
+        <p class="bio">
+          <span class="highlight">Rob Hough</span> is a design engineer who
+          <span class="highlight"> builds user interfaces.</span><br />
+          Currently, he <span class="highlight">works at n8n,</span> an open-source project shaping<br />
+          <span class="highlight">the future of AI automation.</span> He lives in the UK with his wife.
+        </p>
+      </Section>
+    </div>
 
-    <Now />
+    <div class="reveal" style="--reveal-order: 1">
+      <Now />
+    </div>
 
-    <Section>
-      <h2 slot="title">Writing</h2>
-      <List>
-        {
-          posts.map(post => (
-            <ListItem variant="link" href={`/posts/${post.id}`}>
-              <span slot="main">{post.data.title}</span>
-              <span slot="aside">{format(post.data.date, "MMM yy")}</span>
-            </ListItem>
-          ))
-        }
-      </List>
-    </Section>
+    <div class="reveal" style="--reveal-order: 2">
+      <Section>
+        <h2 slot="title" class="section-title">Writing</h2>
+        <List>
+          {
+            posts.map(post => (
+              <ListItem variant="link" href={`/posts/${post.id}`}>
+                <span slot="main">{post.data.title}</span>
+                <span slot="aside" class="date">{format(post.data.date, "MMM yy")}</span>
+              </ListItem>
+            ))
+          }
+        </List>
+      </Section>
+    </div>
 
-    <Section>
-      <h2 slot="title">Other</h2>
-      <List>
-        {
-          otherLinks.map(link => (
-            <ListItem variant="link" href={link.href}>
-              <span slot="main">{link.label}</span>
-              <span slot="aside" class="icon" aria-hidden="true" set:html={arrowUpRight}></span>
-            </ListItem>
-          ))
-        }
-      </List>
-    </Section>
+    <div class="reveal" style="--reveal-order: 3">
+      <Section>
+        <h2 slot="title" class="section-title">Other</h2>
+        <List>
+          {
+            otherLinks.map(link => (
+              <ListItem variant="link" href={link.href}>
+                <span slot="main">{link.label}</span>
+                <span slot="aside" class="link-icon" aria-hidden="true" set:html={arrowUpRight}></span>
+              </ListItem>
+            ))
+          }
+        </List>
+      </Section>
+    </div>
   </main>
 </LayoutBase>
 
@@ -82,21 +104,49 @@ const otherLinks = [
     padding-block:calc(var(--spacing) * 14);
   }
 
+  .reveal {
+    animation: fadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--reveal-order) * 90ms);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+    }
+
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+    }
+  }
+
   .avatar {
     display: block;
-    width: 28px;
-    height: 28px;
+    width: 2rem;
+    height: 2rem;
     margin-block-start: calc(var(--spacing) * -3);
     border-radius: 50%;
     outline: 1px solid var(--color-accent);
     outline-offset: 1px;
+  }
 
-    :global(img) {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-    }
+  .section-title {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+  }
+
+  .date {
+    color:var(--color-fg-4);
+    text-decoration: none;
   }
 
   .bio {
@@ -112,7 +162,7 @@ const otherLinks = [
     color: var(--color-fg-1);
   }
 
-  .icon {
+  .link-icon {
     display: inline-flex;
     color: var(--color-fg-4);
     font-size: 1rem;

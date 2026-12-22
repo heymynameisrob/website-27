@@ -5,6 +5,7 @@ export default defineConfig({
     browser: true,
   },
   plugins: ["oxc", "unicorn", "react", "typescript"],
+  jsPlugins: ["./oxlint.plugin.ts"],
   categories: {
     correctness: "error",
     perf: "error",
@@ -23,6 +24,7 @@ export default defineConfig({
     "react-hooks/exhaustive-deps": "error",
     "eslint/no-unused-vars": "warn",
     "eslint/no-restricted-imports": "off",
+    "website/no-global-selector": "error",
   },
   ignorePatterns: ["node_modules", "dist", ".astro"],
 });

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
   title: string;
@@ -7,9 +8,28 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+
+const fadeOut = {
+  name: "page-fade-out",
+  duration: "180ms",
+  easing: "ease-in",
+  fillMode: "both",
+};
+
+const fadeIn = {
+  name: "page-fade-in",
+  duration: "420ms",
+  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+  fillMode: "both",
+};
+
+const pageTransition = {
+  forwards: { old: fadeOut, new: fadeIn },
+  backwards: { old: fadeOut, new: fadeIn },
+};
 ---
 
-<html lang="en">
+<html lang="en" transition:animate={pageTransition}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,8 +42,43 @@ const { title, description } = Astro.props;
     />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <ClientRouter />
   </head>
   <body>
     <slot />
   </body>
 </html>
+
+<style is:global>
+  @keyframes page-fade-out {
+    from {
+      opacity: 1;
+      filter: blur(0);
+    }
+
+    to {
+      opacity: 0;
+      filter: blur(6px);
+    }
+  }
+
+  @keyframes page-fade-in {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+    }
+
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+    }
+  }
+</style>

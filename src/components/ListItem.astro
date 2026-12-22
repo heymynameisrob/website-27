@@ -1,8 +1,9 @@
 ---
-type Props =
+type Props = (
   | { variant?: "default" }
   | { variant: "button" }
-  | { variant: "link"; href: string };
+  | { variant: "link"; href: string }
+) & { hidden?: boolean };
 
 const props = Astro.props as Props;
 const variant = props.variant ?? "default";
@@ -14,10 +15,15 @@ const isButton = variant === "button";
 <li
   role={isButton ? "button" : undefined}
   tabindex={isButton ? 0 : undefined}
+  hidden={props.hidden}
 >
   <Content class="content" href={href}>
-    <slot name="main" />
-    <slot name="aside" />
+    <span class="main">
+      <slot name="main" />
+    </span>
+    <span class="aside">
+      <slot name="aside" />
+    </span>
   </Content>
 </li>
 
@@ -31,7 +37,13 @@ const isButton = variant === "button";
     min-height: 3.5rem;
     width: 100%;
 
-    *:last-child {
+    .main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .aside {
+      display:contents;
       margin-inline-start: auto;
     }
   }
@@ -41,8 +53,11 @@ const isButton = variant === "button";
     text-decoration: none;
 
     &:hover {
-      text-decoration: underline;
       text-underline-offset: 0.2em;
+
+      .main {
+        text-decoration: underline;
+      }
     }
   }
 

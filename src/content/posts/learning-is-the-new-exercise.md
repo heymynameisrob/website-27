@@ -3,7 +3,6 @@ title: Learning is the new exercise
 description: blerg
 date: 2026-08-13
 type: "post"
-hide: true
 ---
 
 Every job I've worked at, there was always somebody who helped me take a big leap in learning. It was typically an engineer who showed me a pattern I was using incorrectly, helped me solve a problem I thought unsolveable, or pushed me to improve sloppy parts of my code.
@@ -12,11 +11,15 @@ Typically this came in the form of PR comments, crits, or casual conversations. 
 
 This learning came for free. It was part of the task of solving the problem I was working and doing my job correctly. Little did we know how good we had it
 
+## Heading 2
+
 I, like many developers, use AI on a daily basis. What started with autocomplete or basic research has now become a fully agentic development process where I'm typing less than 10% of the code I write. I still consider my workflow pretty primitive by modern standards. Yet, it's very rare I'm not steering coding agents to fix issues or give me functionality I've requested.
 
 It's unarguable it's made me more productive. The speed at which I can crank out passable code with it is amazing. On average, I don't feel I need to re-write much of it either. Some proper scoping or scaffolding with types or a technical document is typically enough for my agent to pull patterns from my refined library of skills and existing patterns in mature repos.
 
 Recently, I spent a few months going all in. I decided to try letting AI do 99% of the work, where I was it's manager giving it feedback on what I wanted. Whilst being "more productive", I realised that what I was learning literaly nothing. Not only that, but my capacity for learning generally was atrophied.
+
+### Heading 3
 
 Even if I had to solve a simple problem, coding agents would do it for me. I'd return back to the code it'd written a week later and be completely lost. My original approach abandoned in the persuit of achieving the goal I'd given it. My understanding was either out of date or non-existant. This meant nothing I did compounded. I was merely a QA assistant giving the green light to something I didn't have a connection with.
 

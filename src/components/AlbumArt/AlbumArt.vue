@@ -6,11 +6,20 @@ import {
   HoverCardTrigger,
 } from "@ui-sdk/vue/hover-card";
 import headphones from "../../icons/headphones.svg?raw";
+import type { Track } from "../../lib/activity.types";
 import { useActivity } from "../../lib/useActivity";
+
+const props = defineProps<{
+  initialTrack: Track | null;
+}>();
 
 const { data } = useActivity();
 
-const track = computed(() => data.value?.latestTrack?.track ?? null);
+const track = computed(() => {
+  const activity = data.value;
+  if (activity) return activity.latestTrack?.track ?? null;
+  return props.initialTrack;
+});
 const artworkUrl = computed(() => track.value?.artwork ?? "");
 const album = computed(() => track.value?.album ?? "");
 const artworkLabel = computed(() =>
